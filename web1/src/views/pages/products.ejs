@@ -1,0 +1,110 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/Css/Estilos.css">
+</head>
+
+<body>
+
+<%- include('../partials/header') %>
+
+<div class="Producto-Container">
+
+    <!-- BLOQUE SUPERIOR -->
+    <div class="Producto-Info">
+
+        <!-- IMAGEN -->
+        <img class="Producto-Img" src="<%= producto.imagen %>">
+
+        <!-- DATOS -->
+        <div class="Producto-Datos">
+
+            <!-- NOMBRE Y PRECIO -->
+            <div class="Producto-Header">
+                <h1><%= producto.nombre %></h1>
+
+                <h3 class="Producto-Precio">
+                    $<%= producto.precio %>
+                </h3>
+            </div>
+
+            <!-- DESCRIPCIÓN -->
+            <p class="Producto-Descripcion">
+                <%= producto.descripcion %>
+            </p>
+
+            <!-- ESPECIFICACIONES -->
+            <div class="Producto-Especificaciones">
+
+                <h4>Especificaciones</h4>
+
+                <ul>
+                    <li>
+                        Pantalla:
+                        <%= producto.especificaciones.pantalla %>
+                    </li>
+
+                    <li>
+                        Procesador:
+                        <%= producto.especificaciones.procesador %>
+                    </li>
+
+                    <li>
+                        Cámara:
+                        <%= producto.especificaciones.camara %>
+                    </li>
+
+                    <li>
+                        Batería:
+                        <%= producto.especificaciones.bateria %>
+                    </li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BOTÓN -->
+    <form class="Producto-Boton"
+          action="/cart/add/<%= producto.id %>"
+          method="POST">
+
+        <button>
+            Agregar al carrito
+        </button>
+
+    </form>
+
+    <hr>
+
+    <!-- RELACIONADOS -->
+    <div class="Relacionados">
+
+        <h3>Productos relacionados</h3>
+
+        <ul>
+
+            <% relacionados.forEach(p => { %>
+
+                <li>
+                    <a href="/products/<%= p.id %>">
+                        <%= p.nombre %>
+                    </a>
+                </li>
+
+            <% }) %>
+
+        </ul>
+
+    </div>
+
+</div>
+
+</body>
+
+<footer>
+    <%- include('../partials/footer') %>
+
+</footer>

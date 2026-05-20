@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+  <link rel="stylesheet" href="/Css/Estilos.css">
+</head>
+
+<body>
+
+  <main class="error-page">
+
+    <div class="error-container">
+
+      <h1>404</h1>
+
+    <h2>Ups… esta página se perdió en la tienda </h2>
+<p>Pero podés seguir explorando nuestros productos</p>
+    
+
+  <input type="text" placeholder="Buscar productos..." class="search-bar">
+
+      <a href="/" class="btn-inicio">
+        Volver al inicio
+      </a>
+
+      <section class="sugeridos">
+
+        <h3>los mas elegidos</h3>
+
+        <div class="productos-container">
+
+          <% sugeridos.forEach(prod => { %>
+
+            <div class="producto">
+
+              <h4><%= prod.nombre %></h4>
+
+              <p>$<%= prod.precio %></p>
+
+              <a href="/products/<%= prod.id %>">
+                Ver producto
+              </a>
+
+            </div>
+
+          <% }) %>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+</body>
+</html>
